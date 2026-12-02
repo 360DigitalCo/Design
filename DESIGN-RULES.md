@@ -12,9 +12,10 @@ want to change a rule, change it in this file in the same pull request.
 
 ## The short version
 
-- Font is Didact Gothic, then Inter, then the system font.
+- Font is Didact Gothic, then the system font, always served from 360. Nothing loads from Google.
 - The accent is `--a`, with `--a2` as its partner, and people can change both. Never write the blue in by hand.
 - The main action is filled with `linear-gradient(120deg, var(--a), var(--a2))`. Only that action.
+- Icons are inline SVG, never emoji or an icon font.
 - Sidebar items, chips and search or "new" buttons in a bar are pills. Buttons inside forms, cards and dialogs
   have 8px corners.
 - Everything works in light and dark, from the keyboard, and with reduced motion.
@@ -31,7 +32,7 @@ shell (top bar and sidebar), anything marketing, and anything that confirms or l
 **Workbench** is for working screens: long lists, forms, tables and settings, where people want to scan and get
 something done and expect a familiar layout. It is built from boxes. Cards sit on a soft shadow, fields are
 outlined, rows are tall and divided, and buttons are flat with 6px corners. Use it for history, downloads,
-bookmarks, passwords, permissions, account settings, admin tables and error pages. Figures 17 to 26 show it.
+bookmarks, passwords, permissions, account settings, admin tables and error pages. Figures 21 to 30 show it.
 
 To decide, ask whether the screen is about 360 or about getting a job done. If it is about 360, use Signature.
 If it is a job, use Workbench. If you cannot tell, use Signature.
@@ -110,7 +111,7 @@ and never names a style. The tokens fall into two groups, and each group has one
 | Group | Tokens | Owner when both are present |
 |---|---|---|
 | Identity | corner sizes, button height, text spacing, gradient use | Signature |
-| Structure | depth, row and field size, focus ring, how the switch is built | Workbench |
+| Structure | depth, row and field size, focus ring, how the switch is built (can be overridden with `data-switch`) | Workbench |
 
 A blend therefore takes Workbench's layout, depth and switch, and Signature's corners and colour. Each value has
 exactly one owner, so nothing fights.
@@ -127,7 +128,7 @@ Rules for combining:
 
 - Set the attribute on a region, not on single parts. One region, one style, one shape.
 - Never write a radius, shadow or colour into a page to get a look. If you want a look, it is a style or a shape.
-- Two dials only, style and shape. Do not add a third.
+- Two dials, style and shape, and one exception: a region can pick its switch build with `data-switch`. Do not add more.
 - Dialogs, menus, loaders and toasts ignore both dials and stay Signature.
 - Do not nest more than two levels of different settings. The innermost one wins.
 - Check a blend in light and dark and with reduced motion, like any other screen.
@@ -173,9 +174,16 @@ gradient button.*
 
 ## Type
 
-The font stack is `"DidactGothic", "Inter", system-ui, sans-serif`. The file is `assets/DidactGothic-Regular.ttf`.
-Controls inherit it (`font-family: inherit`). Some of the templates in `.templates/` use only the system font, so
-change those to match when you copy them. Code is `ui-monospace, SFMono-Regular, Menlo, monospace`.
+The font stack is `"DidactGothic", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`. The font file is
+`assets/DidactGothic-Regular.ttf` and it is served from 360 itself. Controls inherit it (`font-family: inherit`).
+Some of the templates in `.templates/` use only the system font, so change those to match when you copy them. Code is
+`ui-monospace, SFMono-Regular, Menlo, monospace`.
+
+Fonts are never loaded from Google. No `fonts.googleapis.com`, no `fonts.gstatic.com`, no `@import` of a Google
+stylesheet. Loading them sends every visitor's address to Google, which is not what a privacy-minded product should do,
+and it makes the first paint depend on someone else's server. If a page needs a face other than Didact Gothic, put the
+licensed file in `assets/`, load it with `@font-face` and `font-display: swap`, and say which licence it is under in
+the pull request. Inter and DM Sans are fine to use that way. Fetching them from Google is not.
 
 Sizes: 11 for section labels, 12 for captions, 14 for body and controls, 16 for lead text and for inputs on a
 phone (anything smaller makes iOS zoom in), 18 for dialog titles, 24 and up for page titles. Weights are 400, 500
@@ -234,6 +242,14 @@ Put one main button on a screen. Buttons never use uppercase text.
 ![Buttons](design/template-button.png)
 *Figure 4. `.templates/buttonTemplate.html`, with the first button hovered. The fill slides up and the text flips.*
 
+Controls have a fixed height, never a minimum. A button is `--btn-h` tall and a field is `--field-h` tall, and neither
+grows when the row around it is taller. In a flex row, `min-height` lets the control stretch to the tallest neighbour,
+which is how a round colour dot turns into an oval and a button ends up taller than the field next to it. Give
+controls `height`, `box-sizing: border-box` and `align-self: center`. Round things (dots, avatars, icon buttons,
+checkboxes) get equal width and height and `flex: none`. If a button next to a field looks off, the two heights
+should be the same number, not "close". When you check a page, measure the controls: any group of the same
+kind of control with two different heights is a bug.
+
 ### Sidebar and navigation
 
 A sidebar item is a pill with an icon at the left. Hover is a light grey tint, the active item has a pale accent
@@ -257,8 +273,8 @@ instead of a full sidebar, over a soft glass background.
 ### Cards and grids
 
 Cards have a 12px corner, a 1px line and 16 to 20px of padding. A grid of them uses 12 to 16px gaps and collapses
-from four columns to two to one at the breakpoints. App cards lead with an emoji or a simple outline icon about
-28 to 32px, then a name and one line of description. A small badge at a corner (NEW, POPULAR, TOOLS) is a pill with
+from four columns to two to one at the breakpoints. App cards lead with a simple outline SVG icon about
+28 to 32px (not an emoji), then a name and one line of description. A small badge at a corner (NEW, POPULAR, TOOLS) is a pill with
 the accent fill and 10px text.
 
 ![Apps grid](design/apps-grid.png)
@@ -279,6 +295,69 @@ soft 3px ring. On Workbench screens a field is a 40px outlined box with a 6px co
 to 2px in the accent colour. Every field has a visible label or a placeholder that says what to type. A problem is
 shown under the field in the danger colour with words, not just a red border.
 
+### Switches
+
+A switch is a `button` with `role="switch"` and `aria-checked`, or a `c-switch`. There are two builds.
+
+The Workbench switch has a narrow 14px track with a 20px knob that sits above it and casts a shadow. When it is on, the
+track turns a half-strength accent and the knob turns the full accent. It glides across in 0.2s with a plain
+decelerating curve, `cubic-bezier(0.4, 0, 0.2, 1)`.
+
+The Signature switch is a 40 by 23 filled track with a 17px white knob inset 3px. When it is on, the whole track turns
+the accent colour. The knob crosses in 0.34s with a small overshoot, `cubic-bezier(0.34, 1.56, 0.64, 1)`, so it
+settles with a little spring.
+
+Both builds do the same things around that. The track fades between its colours over the same time as the knob moves.
+Hovering puts a soft halo behind the knob, grey when off and accent tinted when on. Pressing stretches the knob by about
+a third, and an "on" knob keeps its right edge in place while it stretches. When a page redraws a switch after a setting
+changes, the new switch starts at its old position and glides, so it never jumps. Under reduced motion the switch
+just changes state.
+
+![Switch animation](design/switch-animation.png)
+*Figure 10. Turning on a Workbench switch, a Signature switch and a Signature switch inside a blend, slowed down to
+1.2s. Frames are at 0, 0.18, 0.36, 0.56 and 1.4 seconds.*
+
+Choosing between them:
+
+- A switch follows its style by default. Workbench screens get the Workbench switch and Signature screens get the
+  Signature one.
+- In a blend, the default is the Workbench switch, because a blend is mostly about getting work done. Use the Signature
+  switch when the switch is the point of its card: one feature turned on or off, a first-run choice, a control in a
+  Signature card.
+- Use the Workbench switch when there are several in a column that people scan, such as a settings list. A narrow track
+  reads quickly down a list and the filled one gets heavy.
+- Never mix the two builds in one list, and never mix them inside one card.
+- Make the choice on the region with `data-switch="signature"` or `data-switch="workbench"`. It changes only the
+  switch, nothing else about the style.
+- In Orbit, Settings has a Switch style choice (follow the page style, Workbench, Signature) that does the same for
+  every page.
+
+### Checkboxes, radios and selecting things
+
+Checkboxes and radio buttons are drawn by the stylesheet, not by the browser, so they follow the theme. A checkbox is
+18px with a 5px corner and a 2px outline. When it is checked it fills with the accent colour and the tick takes the
+`--on-accent` colour, which is white on the light accents and a near-black navy on the lighter accents used in dark
+mode, so the tick is readable either way. The tick is wiped in from left to right over 0.2s as it is checked and
+wiped back out as it is cleared, while the box fills at the same time. A radio does the same with a dot that pops in.
+A partly selected group shows a dash. Hovering adds a soft halo, and the control shrinks a little while pressed.
+Nothing animates under reduced motion; the checked state just appears.
+
+![Checkbox animation](design/checkbox-animation.png)
+*Figure 11. A checkbox being checked, slowed down so the steps are visible: box fills, then the tick draws in.*
+
+Lists that can be acted on in bulk use one pattern. Each row has a checkbox that stays hidden until the row is
+hovered or focused, and shows on every row as soon as anything is picked. Each group heading has one too, and it is
+partly filled when only some of its rows are picked. Picked rows take the pale accent fill. Shift-click picks a range.
+While something is picked, a click on a row picks it instead of opening it, and Escape clears the selection. The top
+bar then swaps to a selection bar with a select-all box, a count, a Delete button and Cancel. A search never leaves
+hidden rows picked, so nothing the person cannot see is deleted.
+
+![Selecting history rows](design/orbit-history-select.png)
+*Figure 12. Orbit history with two rows picked. The day heading is partly filled, the top bar has become the selection bar.*
+
+![Selecting history rows, dark](design/orbit-history-select-dark.png)
+*Figure 13. The same in dark. The accent is lighter and the tick is dark.*
+
 ### Sign in
 
 The sign-in card is centred on a soft page, 16px corner, about 420px wide, with the logo at the top, a two-tab
@@ -286,7 +365,7 @@ switch for Sign In and Sign Up, labelled fields, a gradient button the width of 
 GitHub and Google below it.
 
 ![Sign in](design/sign-in.png)
-*Figure 10. `signin.html`.*
+*Figure 14. `signin.html`.*
 
 ### Dialogs
 
@@ -296,7 +375,7 @@ Escape and a click outside both cancel. Anything that cannot be undone names wha
 serious ones asks the person to type a word to confirm, as the template does.
 
 ![Confirmation](design/template-confirmation.png)
-*Figure 11. `.templates/confirmationTemplate.html`, open. Typed confirmation and a disabled action until it matches.*
+*Figure 15. `.templates/confirmationTemplate.html`, open. Typed confirmation and a disabled action until it matches.*
 
 ### Menus and dropdowns
 
@@ -304,7 +383,7 @@ Panel colour, 1px line, 8px corner, 4px padding. Items have a 5px corner and tin
 them and Escape closes them.
 
 ![Dropdown](design/template-dropdown.png)
-*Figure 12. `.templates/dropdownTemplate.html`, open.*
+*Figure 16. `.templates/dropdownTemplate.html`, open.*
 
 ### Cookie bar
 
@@ -317,7 +396,7 @@ Centre a big number or a simple picture, a short title, one sentence that says w
 back to somewhere useful.
 
 ![Not found](design/not-found.png)
-*Figure 13. `404.html`.*
+*Figure 17. `404.html`.*
 
 ## Motion
 
@@ -346,7 +425,7 @@ loading template. Do not leave a spinner running with no way out. After about te
 offer to try again.
 
 ![Loading](design/template-loading.png)
-*Figure 14. `.templates/loadingTemplate.html`.*
+*Figure 18. `.templates/loadingTemplate.html`.*
 
 ## First paint
 
@@ -363,82 +442,115 @@ foundation, a Workbench layer, and a Signature layer that switches on with `data
 screenshots below are the real pages.
 
 The toolbar follows the person's theme and accent. While a page loads, the 3px bar runs along the bottom edge of
-the toolbar in the accent colour (figure 15). Everything on the page is already in the right theme when it first
+the toolbar in the accent colour (figure 19). Everything on the page is already in the right theme when it first
 draws, because the theme, accent, scheme and motion setting are written onto `<html>` by the program before the
 page is handed over.
 
 ![Toolbar while loading](design/orbit-toolbar-loading.png)
-*Figure 15. Orbit toolbar mid-load. The accent-coloured bar sits under the bookmarks bar.*
+*Figure 19. Orbit toolbar mid-load. The accent-coloured bar sits under the bookmarks bar.*
 
 ![Toolbar after loading](design/orbit-toolbar.png)
-*Figure 16. The same toolbar once loading has finished. The bar has run to the end and faded.*
+*Figure 20. The same toolbar once loading has finished. The bar has run to the end and faded.*
 
 Workbench pages are history, downloads, bookmarks, settings, privacy, permissions, extensions, about and the
 error page. They share a top bar or heading, one column of boxed cards, tall divided rows, outlined fields,
 flat 6px buttons and the narrow switch.
 
 ![Orbit history](design/orbit-history.png)
-*Figure 17. History. Day headings, a star on bookmarked pages, search in the top bar.*
+*Figure 21. History. Day headings, a star on bookmarked pages, search in the top bar.*
 
 ![Orbit downloads](design/orbit-downloads.png)
-*Figure 18. Downloads. Search, day groups, file icon, status pill and a text button.*
+*Figure 22. Downloads. Search, day groups, file icon, status pill and a text button.*
 
 ![Orbit bookmarks](design/orbit-bookmarks.png)
-*Figure 19. Bookmarks, grouped.*
+*Figure 23. Bookmarks, grouped.*
 
 ![Orbit settings](design/orbit-settings.png)
-*Figure 20. Settings, light. Sidebar of sections, boxed rows, switches.*
+*Figure 24. Settings, light. Sidebar of sections, boxed rows, switches.*
 
 ![Orbit settings, dark](design/orbit-settings-dark.png)
-*Figure 21. Settings, dark. Same layout and shapes with the dark tokens.*
+*Figure 25. Settings, dark. Same layout and shapes with the dark tokens.*
 
 ![Orbit privacy](design/orbit-privacy.png)
-*Figure 22. Privacy. Checkboxes, one main button, a list of links to related pages.*
+*Figure 26. Privacy. Checkboxes, one main button, a list of links to related pages.*
 
 ![Orbit permissions](design/orbit-permissions.png)
-*Figure 23. Site permissions. Tables and small outline buttons.*
+*Figure 27. Site permissions. Tables and small outline buttons.*
 
 ![Orbit extensions](design/orbit-extensions.png)
-*Figure 24. Extensions. Rows with a switch each, grouped under small uppercase labels.*
+*Figure 28. Extensions. Rows with a switch each, grouped under small uppercase labels.*
 
 ![Orbit error page](design/orbit-error.png)
-*Figure 25. A connection error page. Left aligned, a short "Try" list, one main button.*
+*Figure 29. A connection error page. Left aligned, a short "Try" list, one main button.*
 
 The component sheet shows the pieces side by side: main, outline, danger and text buttons, switches in both
 states, an outlined field and select, a checkbox, status pills, a dialog, then a Signature card with its own button,
 switch, field and spinner.
 
 ![Orbit components](design/orbit-components.png)
-*Figure 26. Components in Orbit's stylesheet.*
+*Figure 30. Components in Orbit's stylesheet.*
 
 Signature pages are the new tab page, welcome, music and the pages that talk about 360 itself.
 
 ![Orbit new tab](design/orbit-newtab.png)
-*Figure 27. New tab page, light.*
+*Figure 31. New tab page, light.*
 
 ![Orbit new tab, dark](design/orbit-newtab-dark.png)
-*Figure 28. New tab page, dark.*
+*Figure 32. New tab page, dark.*
 
 ![Orbit welcome](design/orbit-welcome.png)
-*Figure 29. Welcome page.*
+*Figure 33. Welcome page.*
 
 ![Orbit music](design/orbit-music.png)
-*Figure 30. Music page. Pill chips, a segmented tab switch and a player card.*
+*Figure 34. Music page. Pill chips, a segmented tab switch and a player card.*
 
 ## Other products
 
 Browser extensions: popups and options pages are Workbench. Keep them at 360px wide for a popup, use the accent
 from the product's setting if it has one, and keep any footer or credit line at 12px in `--mut`. Orbit: the toolbar and tab strip follow the user's theme and accent, and its internal pages use the
-two styles as above. Emails (figure 31) use a white card about 600px wide on a light grey page, the brand line at
+two styles as above. Emails (figure 35) use a white card about 600px wide on a light grey page, the brand line at
 the top, 15px body text, one dark main button and one light secondary button, and a small grey footer. Docs pages
-(figure 32) use a left list of sections, one reading column about 760px wide, 24px page title, and a callout with
-a green left rule for notes.
+(figures 36 to 38) sit between Modrinth and Mintlify. The layout is Mintlify's: a top bar with the logo, a pill search
+field and a few links, a left list of sections with small grey labels, one reading column about 760px wide, and an
+"On this page" rail on the right that follows the section being read. The surfaces are Modrinth's: 16px rounded cards
+with a filled tile for the icon, pill states in the list, rounded tables and code blocks, and filled chips for types
+and methods. Notes, tips and warnings are callouts with an SVG icon and a tinted background, not a coloured rule. Code
+blocks get a thin header with the file name and a Copy button. The accent is the 360 blue, the dot in the logo is the
+360 cyan, and green is only for "ok" things such as a GET chip or a tip. The font is Didact Gothic with the system
+stack behind it. The rail disappears under 1100px, and under 800px the list turns into a row of pills.
 
 ![Email](design/template-email.png)
-*Figure 31. `.templates/emailTemplate.html`.*
+*Figure 35. `.templates/emailTemplate.html`.*
 
 ![Docs](design/template-docs.png)
-*Figure 32. `.templates/docsTemplate.html`.*
+*Figure 36. `.templates/docsTemplate.html`, light.*
+
+![Docs, dark](design/template-docs-dark.png)
+*Figure 37. The same page in dark. It follows the system until the reader uses the moon button.*
+
+![Docs, phone](design/template-docs-phone.png)
+*Figure 38. The same page at 390px wide.*
+
+## Icons
+
+Icons are inline SVG, not emoji and not an icon font. Emoji draw differently on every system, cannot take the theme
+colour, and cannot be sized or aligned to the text. An icon font is another thing to download and breaks when the font
+fails to load.
+
+- Inline `<svg>` with `viewBox="0 0 24 24"` (or 16), `fill="none"`, `stroke="currentColor"`, `stroke-width` 1.5 to 2,
+  round caps and joins. `currentColor` means the icon follows the text colour, the theme and dark mode with no extra
+  work.
+- Sizes are 16px beside body text, 20px in buttons and rows, 24px in bars and card headers, 28 to 32px as the lead
+  of a card. Keep an icon the same size across one set of items.
+- An icon next to a word is decoration: `aria-hidden="true"`. An icon on its own is a button and needs an
+  `aria-label`.
+- Draw them in the 360 outline style (see the icons in figures of the sidebar and apps pages). Do not take icons
+  from Google's Material Icons or Material Symbols, or load them from Google's servers. Draw your own or use an open
+  set whose licence allows it and say which in the pull request.
+- Keep each icon in one place, either in the page or in a shared sprite, and do not paste a different copy of the same
+  icon into each file.
+
+Emoji are fine inside text that a person wrote. They are not used as interface icons.
 
 ## Accessibility
 
@@ -451,10 +563,10 @@ Text is at least 4.5:1 against its background, and 3:1 for large text and icons.
 Pages collapse to one column at 640px. Sidebars become a drawer or a bottom bar. Inputs are 16px.
 
 ![Home on a phone](design/home-phone.png)
-*Figure 33. `index.html` at 390px wide.*
+*Figure 39. `index.html` at 390px wide.*
 
 ![Apps on a phone](design/apps-phone.png)
-*Figure 34. `apps.html` at 390px wide.*
+*Figure 40. `apps.html` at 390px wide.*
 
 ## Old values to clean up
 
@@ -468,9 +580,12 @@ These are in the repo today and are not the rule. Move them when you touch the p
 - Gradients at 110deg and 135deg. The rule is 120deg.
 - Templates that use only the system font.
 - Pages that hide the page until a script has run, or fade the body in from zero.
+- Google Fonts links. About 40 files load `fonts.googleapis.com` (Inter, DM Sans, Bebas Neue, Black Ops One, Syne).
+  Self-host the ones that are kept and drop the rest.
+- Emoji used as app and button icons on the app launcher and other pages. Replace them with outline SVGs.
 
 ## Before you open a pull request
 
-Look at it in light and dark, with only the keyboard, and with reduced motion on. Check the colour comes from
+Look at it in light and dark, with only the keyboard, and with reduced motion on. Check that nothing loads from Google (fonts, icons, scripts), that icons are SVG, and that the colour comes from
 tokens and that the accent follows the theme. Say in the pull request whether the screen is Signature or Workbench.
 If AI helped, say so, as `AI_POLICY.md` asks.
