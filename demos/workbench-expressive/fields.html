@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Fields | Workbench Expressive</title>
+  <link rel="stylesheet" href="wbe.css">
+  <script defer src="wbe.js"></script>
+</head>
+<body data-style="workbench">
+  <header class="demo-top">
+    <div class="demo-top-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">360</span><span>Workbench Expressive</span></a>
+      <nav class="top-nav" aria-label="Demo pages">
+        <a href="index.html">Overview</a>
+        <a href="buttons.html">Buttons</a>
+        <a href="controls.html">Controls</a>
+        <a href="fields.html" aria-current="page">Fields</a>
+        <a href="navigation.html">Navigation</a>
+        <a href="surfaces.html">Surfaces</a>
+        <a href="motion.html">Motion lab</a>
+      </nav>
+      <div class="top-actions">
+        <button class="theme-button" type="button" data-theme-toggle aria-label="Switch theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="page-intro">
+      <p class="eyebrow">360 design study / WBE</p>
+      <h1>Fields</h1>
+      <p class="lead">Fields respond to focus and input, not pointer presence. Their outline strengthens, the corners soften slightly, and the focus ring resolves around the field without changing its height or moving nearby content.</p>
+    </section>
+    <div class="demo-grid">
+      <section class="panel">
+        <div class="panel-head"><div><h2>Text input</h2><p>Focus creates a small shape and border shift.</p></div></div>
+        <div class="stack">
+          <div class="field"><label for="workspace-name">Workspace name</label><input id="workspace-name" type="text" value="My workspace"><span class="hint">Use a name that helps your team identify it.</span></div>
+          <div class="field"><label for="email-address">Email address</label><input id="email-address" type="email" placeholder="name@example.com"></div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Select and search</h2><p>Native controls receive the same focus response.</p></div></div>
+        <div class="stack">
+          <div class="field"><label for="region">Region</label><select id="region"><option>United States</option><option>Canada</option><option>United Kingdom</option></select></div>
+          <div class="field"><label for="filter">Filter workspaces</label><input id="filter" type="search" placeholder="Search workspaces"></div>
+        </div>
+      </section>
+      <section class="panel wide">
+        <div class="panel-head"><div><h2>Text area</h2><p>The field expands naturally with its content. Focus motion does not bounce the whole container.</p></div></div>
+        <div class="field">
+          <label for="description">Workspace description</label>
+          <textarea id="description" rows="4" placeholder="Add a short description...">Shared settings and documents for the design team.</textarea>
+          <span class="hint">A short description helps people know what belongs here.</span>
+        </div>
+      </section>
+      <section class="panel wide">
+        <div class="panel-head"><div><h2>Inline form</h2><p>Submit feedback is a separate event from field focus.</p></div></div>
+        <form class="demo-grid" data-toast-on-submit="Workspace details saved">
+          <div class="field"><label for="project-title">Project title</label><input id="project-title" required value="Workbench Expressive"></div>
+          <div class="field"><label for="project-visibility">Visibility</label><select id="project-visibility"><option>Private</option><option>Team</option><option>Public</option></select></div>
+          <div class="row" style="grid-column:1/-1;justify-content:flex-end"><button class="c-btn" type="reset">Reset</button><button class="c-btn c-btn--primary" type="submit" data-express>Save details</button></div>
+        </form>
+      </section>
+    </div>
+    <p class="footer-note">WBE responds to activation and state changes. Hover alone does not alter a component. Motion is reduced or removed when the system requests reduced motion.</p>
+  </main>
+  <div class="toast" id="demo-toast" role="status" aria-live="polite">Changes saved</div>
+</body>
+</html>
