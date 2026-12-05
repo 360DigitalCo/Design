@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Motion lab | Workbench Expressive</title>
+  <link rel="stylesheet" href="wbe.css">
+  <script defer src="wbe.js"></script>
+</head>
+<body data-style="workbench">
+  <header class="demo-top">
+    <div class="demo-top-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">360</span><span>Workbench Expressive</span></a>
+      <nav class="top-nav" aria-label="Demo pages">
+        <a href="index.html">Overview</a>
+        <a href="buttons.html">Buttons</a>
+        <a href="controls.html">Controls</a>
+        <a href="fields.html">Fields</a>
+        <a href="navigation.html">Navigation</a>
+        <a href="surfaces.html">Surfaces</a>
+        <a href="motion.html" aria-current="page">Motion lab</a>
+      </nav>
+      <div class="top-actions">
+        <button class="theme-button" type="button" data-theme-toggle aria-label="Switch theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="page-intro">
+      <p class="eyebrow">360 design study / WBE</p>
+      <h1>Motion lab</h1>
+      <p class="lead">A closer look at the movement language: compression, expansion, spring, rotation, reveal, loading and return. Interactions should feel lively, but every motion should communicate a state change.</p>
+    </section>
+
+    <div class="demo-grid">
+      <section class="panel">
+        <div class="panel-head">
+          <div><h2>Shape choreography</h2><p>A component moves out of its working shape, overshoots, then settles.</p></div>
+          <span class="code-tag">720ms</span>
+        </div>
+        <div class="wbe-stage">
+          <div class="motion-ball" id="motion-ball" aria-label="Animated shape sample"></div>
+        </div>
+        <div class="wbe-action-row" style="margin-top:14px">
+          <button class="c-btn c-btn--primary" type="button" data-motion-play>Play sequence</button>
+          <span class="component-caption">Rectangle → round → compress → settle</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div><h2>Motion timing</h2><p>Different interactions need different weights.</p></div>
+        </div>
+        <div class="wbe-timing">
+          <div><strong>120ms</strong><span>Press response</span></div>
+          <div><strong>180ms</strong><span>Hover change</span></div>
+          <div><strong>420ms</strong><span>Shape travel</span></div>
+          <div><strong>760ms</strong><span>Full flourish</span></div>
+        </div>
+        <p class="note">These are demo timings, not a requirement that every component run the longest sequence.</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div><h2>Progress motion</h2><p>Progress is directional, never a decorative loop without context.</p></div>
+          <span class="code-tag">indeterminate</span>
+        </div>
+        <div class="c-progress" id="motion-progress" style="--progress:45%"><span></span></div>
+        <div class="wbe-action-row" style="margin-top:14px">
+          <button class="c-btn" type="button" data-progress-play>Run progress</button>
+          <span class="component-caption">Completes, then resets.</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div><h2>Loading states</h2><p>Small, purposeful animation for waiting states.</p></div>
+        </div>
+        <div class="row">
+          <span class="c-loading-ring" role="progressbar" aria-label="Loading"></span>
+          <div class="stack-sm">
+            <strong>Preparing workspace</strong>
+            <span class="component-caption">This is a live loading indicator.</span>
+          </div>
+        </div>
+        <div class="rule"></div>
+        <div class="wbe-motion-list" aria-label="Content loading preview">
+          <div class="wbe-motion-row"><div class="c-skeleton long"></div><div class="c-skeleton short"></div></div>
+          <div class="wbe-motion-row"><div class="c-skeleton"></div><div class="c-skeleton short"></div></div>
+          <div class="wbe-motion-row"><div class="c-skeleton long"></div><div class="c-skeleton short"></div></div>
+        </div>
+      </section>
+
+      <section class="panel wide">
+        <div class="panel-head">
+          <div><h2>Interaction sampler</h2><p>Mix several components in one ordinary Workbench settings card.</p></div>
+          <span class="code-tag">hover / focus / press / change</span>
+        </div>
+        <div class="demo-grid three">
+          <div class="stack-sm">
+            <strong>Quick actions</strong>
+            <div class="row">
+              <button class="c-icon-btn" type="button" aria-label="Refresh" data-express><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg></button>
+              <button class="c-icon-btn" type="button" aria-label="Bookmark" data-express><svg viewBox="0 0 24 24"><path d="M6 4.5h12v16l-6-4-6 4z"/></svg></button>
+              <button class="c-icon-btn" type="button" aria-label="More options" data-express><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+            </div>
+          </div>
+          <div class="stack-sm">
+            <strong>Account preferences</strong>
+            <label class="c-check" data-express><input type="checkbox" checked><span>Remember this device</span></label>
+            <label class="c-check" data-express><input type="checkbox"><span>Weekly summary</span></label>
+          </div>
+          <div class="stack-sm">
+            <strong>Appearance</strong>
+            <div class="spread"><span>Compact mode</span><button class="c-switch" type="button" role="switch" aria-checked="false" data-switch aria-label="Compact mode"><span class="switch-track"></span><span class="switch-knob"></span></button></div>
+            <div class="field"><label for="motion-name">Workspace name</label><input id="motion-name" type="text" value="My workspace"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel wide">
+        <div class="spread">
+          <div><h2>Save feedback</h2><p class="component-caption">The action itself expresses, then the Signature toast confirms.</p></div>
+          <button class="c-btn c-btn--primary" type="button" data-toast>Save preferences</button>
+        </div>
+      </section>
+    </div>
+    <p class="footer-note">Motion is disabled under reduced-motion preferences. Loading indicators are only used while work is happening and should always resolve or provide a retry path.</p>
+  </main>
+  <div class="toast" id="demo-toast" role="status" aria-live="polite">Preferences saved</div>
+</body>
+</html>
