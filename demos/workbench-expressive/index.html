@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Workbench Expressive | Workbench Expressive</title>
+  <link rel="stylesheet" href="wbe.css">
+  <script defer src="wbe.js"></script>
+</head>
+<body data-style="workbench">
+  <header class="demo-top">
+    <div class="demo-top-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">360</span><span>Workbench Expressive</span></a>
+      <nav class="top-nav" aria-label="Demo pages">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="buttons.html">Buttons</a>
+        <a href="controls.html">Controls</a>
+        <a href="fields.html">Fields</a>
+        <a href="navigation.html">Navigation</a>
+        <a href="surfaces.html">Surfaces</a>
+        <a href="motion.html">Motion lab</a>
+      </nav>
+      <div class="top-actions">
+        <button class="theme-button" type="button" data-theme-toggle aria-label="Switch theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="page-intro">
+      <p class="eyebrow">360 design study / WBE</p>
+      <h1>Workbench Expressive</h1>
+      <p class="lead">WBE keeps Workbench structure and depth, then lets a component briefly take on Signature character when it is activated. The response is deliberate and compact: no hover animation, no large bounce, and no unnecessary movement.</p>
+    </section>
+    <div class="demo-grid three">
+      <a class="panel demo-link-card" href="buttons.html"><h2>Buttons</h2><p>Click a Workbench action and watch its corners and surface transform into a Signature action.</p><span class="arrow">Open demo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+      <a class="panel demo-link-card" href="controls.html"><h2>Controls</h2><p>Checkboxes, radios, switches, segmented choices and selectable rows respond to state changes.</p><span class="arrow">Open demo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+      <a class="panel demo-link-card" href="fields.html"><h2>Fields</h2><p>Focus and input states reshape fields without shifting the surrounding layout.</p><span class="arrow">Open demo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+      <a class="panel demo-link-card" href="navigation.html"><h2>Navigation</h2><p>Active destinations, tabs and menu panels move between Workbench and Signature forms.</p><span class="arrow">Open demo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+      <a class="panel demo-link-card" href="surfaces.html"><h2>Surfaces</h2><p>Cards, menus, dialogs, loading states and toasts use compact entry and selection motion.</p><span class="arrow">Open demo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+      <a class="panel demo-link-card" href="motion.html"><h2>Motion lab</h2><p>Test the shared timing and shape response directly, without automatic flourish loops.</p><span class="arrow">Open demo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+    </div>
+    <section class="panel" style="margin-top:16px">
+      <div class="panel-head"><div><h2>Interaction rules</h2><p>One system, with motion tied to intent.</p></div></div>
+      <div class="demo-grid three">
+        <div class="stack-sm"><strong>Activation drives shape</strong><span class="component-caption">A button moves from its compact Workbench geometry toward a Signature pill while it is pressed or activated.</span></div>
+        <div class="stack-sm"><strong>State drives controls</strong><span class="component-caption">Switches, checkboxes, radios and selection rows animate only when their state changes.</span></div>
+        <div class="stack-sm"><strong>No hover choreography</strong><span class="component-caption">Hover does not move, scale, recolour or reshape anything. Keyboard focus remains visible.</span></div>
+      </div>
+    </section>
+    <p class="footer-note">WBE responds to activation and state changes. Hover alone does not alter a component. Motion is reduced or removed when the system requests reduced motion.</p>
+  </main>
+  <div class="toast" id="demo-toast" role="status" aria-live="polite">Changes saved</div>
+</body>
+</html>
