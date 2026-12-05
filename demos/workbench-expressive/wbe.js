@@ -55,6 +55,18 @@
     });
   });
 
+  document.querySelectorAll('input[data-indeterminate="true"]').forEach(input => { input.indeterminate = true; });
+
+  document.querySelectorAll("[data-nav-group]").forEach(group => {
+    group.querySelectorAll("a.c-navitem").forEach(link => {
+      link.addEventListener("click",event => {
+        event.preventDefault();
+        group.querySelectorAll("a.c-navitem").forEach(item => item.removeAttribute("aria-current"));
+        link.setAttribute("aria-current","page");
+      });
+    });
+  });
+
   document.querySelectorAll("[data-select-row]").forEach(row => {
     row.addEventListener("click",() => row.setAttribute("aria-selected",String(row.getAttribute("aria-selected") !== "true")));
   });
