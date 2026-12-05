@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Buttons | Workbench Expressive</title>
+  <link rel="stylesheet" href="wbe.css">
+  <script defer src="wbe.js"></script>
+</head>
+<body data-style="workbench">
+  <header class="demo-top">
+    <div class="demo-top-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">360</span><span>Workbench Expressive</span></a>
+      <nav class="top-nav" aria-label="Demo pages">
+        <a href="index.html">Overview</a>
+        <a href="buttons.html" aria-current="page">Buttons</a>
+        <a href="controls.html">Controls</a>
+        <a href="fields.html">Fields</a>
+        <a href="navigation.html">Navigation</a>
+        <a href="surfaces.html">Surfaces</a>
+        <a href="motion.html">Motion lab</a>
+      </nav>
+      <div class="top-actions">
+        <button class="theme-button" type="button" data-theme-toggle aria-label="Switch theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="page-intro">
+      <p class="eyebrow">360 design study / WBE</p>
+      <h1>Buttons</h1>
+      <p class="lead">The button keeps its Workbench footprint until activation. On click, its 6px corners flow into a Signature pill, its outline takes the accent surface, and the label and icon settle into the new treatment.</p>
+    </section>
+    <div class="demo-grid">
+      <section class="panel">
+        <div class="panel-head"><div><h2>Outline action</h2><p>The main WBE transformation.</p></div><span class="code-tag">6px → pill</span></div>
+        <div class="wbe-stage">
+          <button class="c-btn" type="button" data-express><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>Continue</button>
+        </div>
+        <p class="component-caption" style="margin-top:12px">Click or press Space / Enter. The shape change is intentionally short and controlled.</p>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Primary action</h2><p>The gradient stays, while the geometry expresses.</p></div></div>
+        <div class="wbe-stage">
+          <button class="c-btn c-btn--primary" type="button" data-express>Save changes</button>
+        </div>
+        <p class="component-caption" style="margin-top:12px">The action keeps its role and colour. Only the corner and press response change.</p>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Danger action</h2><p>Risk remains clear during expression.</p></div></div>
+        <div class="wbe-stage">
+          <button class="c-btn c-btn--danger" type="button" data-express><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg>Remove item</button>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Text and icon actions</h2><p>Compact controls keep their footprint.</p></div></div>
+        <div class="wbe-stage">
+          <div class="row">
+            <button class="c-btn c-btn--text" type="button" data-express>View details</button>
+            <button class="c-icon-btn" type="button" data-express aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg></button>
+            <button class="c-icon-btn" type="button" data-express aria-label="Bookmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h12v16l-6-4-6 4z"/></svg></button>
+          </div>
+        </div>
+      </section>
+      <section class="panel wide">
+        <div class="panel-head"><div><h2>Activation feedback</h2><p>The button expresses, then the action outcome is reported separately.</p></div></div>
+        <div class="spread">
+          <div class="stack-sm"><strong>Workspace preferences</strong><span class="component-caption">Changes are ready to save.</span></div>
+          <button class="c-btn c-btn--primary" type="button" data-express data-toast="Preferences saved">Save preferences</button>
+        </div>
+      </section>
+    </div>
+    <p class="footer-note">WBE responds to activation and state changes. Hover alone does not alter a component. Motion is reduced or removed when the system requests reduced motion.</p>
+  </main>
+  <div class="toast" id="demo-toast" role="status" aria-live="polite">Changes saved</div>
+</body>
+</html>
