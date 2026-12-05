@@ -28,26 +28,26 @@
     <section class="page-intro">
       <p class="eyebrow">360 design study / WBE</p>
       <h1>Motion lab</h1>
-      <p class="lead">A closer look at the movement language: compression, expansion, shape change, reveal, loading and return. Interactions should feel lively, but every motion should communicate a state change.</p>
+      <p class="lead">A closer look at the movement language: short shape changes, focused state feedback, loading and return. Motion stays close to the component and never adds a large rebound.</p>
     </section>
     <div class="demo-grid">
       <section class="panel">
-        <div class="panel-head"><div><h2>Shape morph</h2><p>A component smoothly rounds out of its working shape, holds briefly, then settles back.</p></div><span class="code-tag">720ms</span></div>
+        <div class="panel-head"><div><h2>Shape morph</h2><p>A component briefly rounds from its working shape, then returns without a bounce.</p></div><span class="code-tag">620ms</span></div>
         <div class="wbe-stage"><div class="motion-ball" id="motion-ball" aria-label="Animated shape sample"></div></div>
         <div class="wbe-action-row wbe-action-row-spaced">
           <button class="c-btn c-btn--primary" type="button" data-motion-play>Play sequence</button>
-          <span class="component-caption">Rectangle → round → compress → settle</span>
+          <span class="component-caption">Workbench corner → Signature pill → Workbench corner</span>
         </div>
       </section>
       <section class="panel">
         <div class="panel-head"><div><h2>Motion timing</h2><p>Different interactions need different weights.</p></div></div>
         <div class="wbe-timing">
           <div><strong>120ms</strong><span>Press response</span></div>
-          <div><strong>180ms</strong><span>Press feedback</span></div>
-          <div><strong>420ms</strong><span>Shape travel</span></div>
-          <div><strong>760ms</strong><span>Full flourish</span></div>
+          <div><strong>160ms</strong><span>State feedback</span></div>
+          <div><strong>240ms</strong><span>Shape travel</span></div>
+          <div><strong>300ms</strong><span>Surface reveal</span></div>
         </div>
-        <p class="note">These are demo timings, not a requirement that every component run the longest sequence.</p>
+        <p class="note">Small controls finish quickly. Larger floating surfaces use a short fade and a few pixels of travel.</p>
       </section>
       <section class="panel">
         <div class="panel-head"><div><h2>Progress motion</h2><p>Progress is directional, never a decorative loop without context.</p></div><span class="code-tag">indeterminate</span></div>
@@ -98,7 +98,7 @@
         <div class="spread"><div><h2>Save feedback</h2><p class="component-caption">The action expresses, then the Signature toast confirms.</p></div><button class="c-btn c-btn--primary" type="button" data-toast>Save preferences</button></div>
       </section>
     </div>
-    <p class="footer-note">Motion is disabled under reduced-motion preferences. Loading indicators are only used while work is happening and should always resolve or provide a retry path.</p>
+    <p class="footer-note">Motion is disabled under reduced-motion preferences. Hover does not trigger visual changes. Loading indicators run only while work is happening and should always resolve or provide a retry path.</p>
   </main>
   <div class="toast" id="demo-toast" role="status" aria-live="polite">Preferences saved</div>
 </body>
