@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Cards and Signature surfaces | Workbench Expressive</title>
+  <link rel="stylesheet" href="wbe.css">
+  <script defer src="wbe.js"></script>
+</head>
+<body data-style="workbench">
+  <header class="demo-top">
+    <div class="demo-top-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">360</span><span>Workbench Expressive</span></a>
+      <nav class="top-nav" aria-label="Demo pages"><a href="index.html">Overview</a><a href="buttons.html">Buttons</a><a href="controls.html">Controls</a><a href="fields.html">Fields</a><a href="navigation.html">Navigation</a><a href="surfaces.html" aria-current="page">Surfaces</a></nav>
+      <div class="top-actions">
+        <button class="theme-button" type="button" data-theme-toggle data-express aria-label="Switch theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="page-intro">
+      <p class="eyebrow">360 design study / WBE</p>
+      <h1>Cards and Signature surfaces</h1>
+      <p class="lead">Interactive Workbench cards can soften their corners when selected. Dialogs, menus and toasts are already Signature surfaces, so they stay that way rather than receiving a second WBE morph.</p>
+    </section>
+    <div class="demo-grid">
+      <section class="panel">
+        <div class="panel-head"><div><h2>Interactive card</h2><p>12px Workbench card rounds toward Signature when activated.</p></div></div>
+        <button class="c-card c-card-action" data-express type="button">
+          <div class="spread"><span class="c-card-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h5"/></svg></span><span class="c-badge">Active</span></div>
+          <h3>Workspace settings</h3><p class="component-caption">Click to see the expressive corner response.</p>
+        </button>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Expandable section</h2><p>Open state gets a softer top edge.</p></div></div>
+        <details class="accordion" data-express>
+          <summary>Advanced settings <span aria-hidden="true">⌄</span></summary>
+          <div class="accordion-body">These options control how this workspace behaves. The content expands within the existing Workbench card.</div>
+        </details>
+      </section>
+      <section class="panel wide">
+        <div class="panel-head"><div><h2>Signature-only surfaces</h2><p>These already follow Signature rules everywhere.</p></div><span class="code-tag">no extra morph</span></div>
+        <div class="panel-body">
+          <button class="c-btn c-btn--primary c-btn--bar" type="button" data-dialog-open="#wbe-dialog">Open dialog</button>
+          <details class="c-dropdown">
+            <summary>Open menu <span aria-hidden="true">⌄</span></summary>
+            <div class="c-menu" role="menu">
+              <button type="button" role="menuitem">Open item</button>
+              <button type="button" role="menuitem">Duplicate</button>
+              <button type="button" role="menuitem">Move to folder</button>
+            </div>
+          </details>
+          <button class="c-btn" type="button" data-toast>Show toast</button>
+        </div>
+        <p class="note">Menus, dialogs, loaders and toasts keep their Signature treatment. WBE does not override their geometry or motion.</p>
+      </section>
+    </div>
+    <dialog id="wbe-dialog" class="signature-fixed">
+      <p class="eyebrow">Signature dialog</p><h2>Save these changes?</h2>
+      <p style="margin-top:8px">Your Workbench page stays in place behind this dialog.</p>
+      <div class="dialog-actions"><button class="c-btn" type="button" data-dialog-close>Cancel</button><button class="c-btn c-btn--primary c-btn--bar" type="button" data-dialog-close>Save</button></div>
+    </dialog>
+    <p class="footer-note">Workbench structure stays in place. Expressive motion changes geometry, not component meaning. Try the controls with a mouse, keyboard, and touch. Reduced motion is respected.</p>
+  </main>
+  <div class="toast" id="demo-toast" role="status" aria-live="polite">Saved for this demo</div>
+</body>
+</html>
