@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Navigation | Workbench Expressive</title>
+  <link rel="stylesheet" href="wbe.css">
+  <script defer src="wbe.js"></script>
+</head>
+<body data-style="workbench">
+  <header class="demo-top">
+    <div class="demo-top-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">360</span><span>Workbench Expressive</span></a>
+      <nav class="top-nav" aria-label="Demo pages">
+        <a href="index.html">Overview</a>
+        <a href="buttons.html">Buttons</a>
+        <a href="controls.html">Controls</a>
+        <a href="fields.html">Fields</a>
+        <a href="navigation.html" aria-current="page">Navigation</a>
+        <a href="surfaces.html">Surfaces</a>
+        <a href="motion.html">Motion lab</a>
+      </nav>
+      <div class="top-actions">
+        <button class="theme-button" type="button" data-theme-toggle aria-label="Switch theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="page-intro">
+      <p class="eyebrow">360 design study / WBE</p>
+      <h1>Navigation</h1>
+      <p class="lead">A destination becomes a Signature-shaped active item when selected. The navigation structure stays Workbench: compact rows, clear hierarchy and stable spacing.</p>
+    </section>
+    <div class="demo-grid">
+      <section class="panel wide">
+        <div class="panel-head"><div><h2>Sidebar navigation</h2><p>Only the active destination takes the pill shape.</p></div><span class="code-tag">selected state</span></div>
+        <div class="nav-demo">
+          <aside class="nav-rail" aria-label="Workspace sections">
+            <p class="nav-label">Workspace</p>
+            <button class="nav-row" type="button" aria-current="page" data-nav-item><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>Overview</button>
+            <button class="nav-row" type="button" data-nav-item><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Projects</button>
+            <button class="nav-row" type="button" data-nav-item><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>New item</button>
+            <p class="nav-label">Manage</p>
+            <button class="nav-row" type="button" data-nav-item><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20c0-4 2.5-6 7-6s7 2 7 6"/></svg>Members</button>
+            <button class="nav-row" type="button" data-nav-item><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 2 3-.2.8 2.8 2.2 2-1.4 2.7.2 3-2.8 1-2 2.2-2.7-1.4-3 .2-1-2.8-2.2-2 1.4-2.7-.2-3 2.8-1z"/><circle cx="12" cy="12" r="3"/></svg>Settings</button>
+          </aside>
+          <div class="nav-content">
+            <div class="breadcrumbs"><span>Workspace</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span aria-current="page">Overview</span></div>
+            <h3 style="margin-top:18px">Overview</h3>
+            <p>This content area remains still as the active destination changes.</p>
+          </div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Tabs</h2><p>Selection moves the pill, not the surrounding layout.</p></div></div>
+        <div class="seg-control" role="tablist" aria-label="Workspace tabs" data-tablist>
+          <button class="seg-btn" type="button" role="tab" aria-selected="true" data-tab="activity">Activity</button>
+          <button class="seg-btn" type="button" role="tab" aria-selected="false" data-tab="members">Members</button>
+          <button class="seg-btn" type="button" role="tab" aria-selected="false" data-tab="files">Files</button>
+        </div>
+        <div style="margin-top:14px">
+          <div data-panel="activity"><strong>Recent activity</strong><p>Design review was updated.</p></div>
+          <div data-panel="members" hidden><strong>Team members</strong><p>Four people have access.</p></div>
+          <div data-panel="files" hidden><strong>Shared files</strong><p>Twelve files are available.</p></div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Menu</h2><p>Menus reveal with a short, quiet entrance.</p></div></div>
+        <div class="menu-wrap">
+          <button class="c-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="nav-menu">Workspace actions</button>
+          <div class="c-menu" id="nav-menu" role="menu" hidden>
+            <button type="button" role="menuitem">Rename workspace</button>
+            <button type="button" role="menuitem">Manage access</button>
+            <button type="button" role="menuitem">Duplicate workspace</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script>
+      document.addEventListener('click',event=>{
+        const item=event.target.closest('[data-nav-item]');
+        if(!item)return;
+        item.parentElement.querySelectorAll('[data-nav-item]').forEach(row=>row.removeAttribute('aria-current'));
+        item.setAttribute('aria-current','page');
+      });
+    </script>
+    <p class="footer-note">WBE responds to activation and state changes. Hover alone does not alter a component. Motion is reduced or removed when the system requests reduced motion.</p>
+  </main>
+  <div class="toast" id="demo-toast" role="status" aria-live="polite">Changes saved</div>
+</body>
+</html>
