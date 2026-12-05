@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Switches and selection controls | Workbench Expressive</title>
+  <link rel="stylesheet" href="wbe.css">
+  <script defer src="wbe.js"></script>
+</head>
+<body data-style="workbench">
+  <header class="demo-top">
+    <div class="demo-top-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">360</span><span>Workbench Expressive</span></a>
+      <nav class="top-nav" aria-label="Demo pages"><a href="index.html">Overview</a><a href="buttons.html">Buttons</a><a href="controls.html" aria-current="page">Controls</a><a href="fields.html">Fields</a><a href="navigation.html">Navigation</a><a href="surfaces.html">Surfaces</a><a href="motion.html">Motion lab</a></nav>
+      <div class="top-actions">
+        <button class="theme-button" type="button" data-theme-toggle data-express aria-label="Switch theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="page-intro">
+      <p class="eyebrow">360 design study / WBE</p>
+      <h1>Switches and selection controls</h1>
+      <p class="lead">The action remains familiar, while the shape reacts to the user's change. State persists after the expressive motion settles.</p>
+    </section>
+    <div class="demo-grid">
+      <section class="panel">
+        <div class="panel-head"><div><h2>Workbench switches</h2><p>Track briefly expands into the Signature switch silhouette.</p></div><span class="code-tag">toggle</span></div>
+        <div class="stack">
+          <div class="spread"><div><strong>Use compact mode</strong><p class="component-caption">Workbench switch</p></div><button class="c-switch" type="button" role="switch" aria-checked="false" data-switch data-express aria-label="Use compact mode"><span class="switch-track"></span><span class="switch-knob"></span></button></div>
+          <div class="rule"></div>
+          <div class="spread"><div><strong>Sync across devices</strong><p class="component-caption">Starts enabled</p></div><button class="c-switch" type="button" role="switch" aria-checked="true" data-switch data-express aria-label="Sync across devices"><span class="switch-track"></span><span class="switch-knob"></span></button></div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Checkboxes</h2><p>The square softens as the tick draws in.</p></div></div>
+        <div class="stack-sm">
+          <label class="c-check" data-express><input type="checkbox"><span>Remember this choice</span></label>
+          <label class="c-check" data-express><input type="checkbox" checked><span>Include archived items</span></label>
+          <label class="c-check" data-express><input type="checkbox" data-indeterminate="true"><span>Partly selected example</span></label>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Radio buttons</h2><p>The selection dot scales in with a soft halo.</p></div></div>
+        <div class="stack-sm">
+          <label class="c-radio" data-express><input type="radio" name="layout" checked><span>Comfortable layout</span></label>
+          <label class="c-radio" data-express><input type="radio" name="layout"><span>Compact layout</span></label>
+          <label class="c-radio" data-express><input type="radio" name="layout"><span>Automatic</span></label>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Segmented choices</h2><p>Selected segment gets the pill response.</p></div></div>
+        <div class="stack-sm">
+          <div class="segmented" role="tablist" aria-label="View mode">
+            <button class="c-tab" type="button" role="tab" aria-selected="true" data-express>List</button>
+            <button class="c-tab" type="button" role="tab" aria-selected="false" data-express>Grid</button>
+            <button class="c-tab" type="button" role="tab" aria-selected="false" data-express>Compact</button>
+          </div>
+          <p class="note">The group keeps its Workbench frame. Only the selected segment responds.</p>
+        </div>
+      </section>
+    </div>
+    <p class="footer-note">Workbench structure stays in place. Expressive motion changes geometry, not component meaning. Try the controls with a mouse, keyboard, and touch. Reduced motion is respected.</p>
+  </main>
+  <div class="toast" id="demo-toast" role="status" aria-live="polite">Saved for this demo</div>
+</body>
+</html>
