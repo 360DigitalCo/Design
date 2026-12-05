@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Surfaces | Workbench Expressive</title>
+  <link rel="stylesheet" href="wbe.css">
+  <script defer src="wbe.js"></script>
+</head>
+<body data-style="workbench">
+  <header class="demo-top">
+    <div class="demo-top-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">360</span><span>Workbench Expressive</span></a>
+      <nav class="top-nav" aria-label="Demo pages">
+        <a href="index.html">Overview</a>
+        <a href="buttons.html">Buttons</a>
+        <a href="controls.html">Controls</a>
+        <a href="fields.html">Fields</a>
+        <a href="navigation.html">Navigation</a>
+        <a href="surfaces.html" aria-current="page">Surfaces</a>
+        <a href="motion.html">Motion lab</a>
+      </nav>
+      <div class="top-actions">
+        <button class="theme-button" type="button" data-theme-toggle aria-label="Switch theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="page-intro">
+      <p class="eyebrow">360 design study / WBE</p>
+      <h1>Surfaces</h1>
+      <p class="lead">Larger components use the same principle at a slower weight. Selection slightly softens a card, while menus, dialogs and toasts enter with a short fade and a few pixels of travel.</p>
+    </section>
+    <div class="demo-grid">
+      <section class="panel wide">
+        <div class="panel-head"><div><h2>Selectable cards</h2><p>The selected surface rounds a little further and picks up an accent outline.</p></div></div>
+        <div class="demo-grid three">
+          <button class="c-card" type="button" aria-pressed="false" data-selectable><span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></span><strong>Documents</strong><p>Shared files and notes.</p></button>
+          <button class="c-card" type="button" aria-pressed="true" data-selectable><span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8v8H8z"/></svg></span><strong>Projects</strong><p>Work grouped by team.</p></button>
+          <button class="c-card" type="button" aria-pressed="false" data-selectable><span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20c0-4 2.5-6 7-6s7 2 7 6"/></svg></span><strong>People</strong><p>Members and access.</p></button>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Dialog</h2><p>Signature dialogs stay Signature on every page.</p></div></div>
+        <button class="c-btn c-btn--primary" type="button" data-dialog-open="demo-dialog" data-express>Open confirmation</button>
+        <dialog id="demo-dialog" aria-labelledby="dialog-title">
+          <div class="dialog-inner">
+            <h2 id="dialog-title">Remove this workspace?</h2>
+            <p>This action will remove the workspace from your list. Shared files will remain available to their owners.</p>
+            <div class="dialog-actions">
+              <button class="c-btn" type="button" data-dialog-close>Cancel</button>
+              <button class="c-btn c-btn--danger" type="button" data-dialog-close data-toast="Workspace removed">Remove workspace</button>
+            </div>
+          </div>
+        </dialog>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Progress and loading</h2><p>Movement only runs while a task is active.</p></div></div>
+        <div class="row"><span class="c-loading-ring" role="progressbar" aria-label="Loading"></span><div class="stack-sm"><strong>Preparing workspace</strong><span class="component-caption">Loading indicator</span></div></div>
+        <div class="rule"></div>
+        <div class="c-progress" id="surface-progress" style="--progress:42%"><span></span></div>
+        <button class="c-btn" type="button" style="margin-top:14px" data-progress-play="surface-progress">Run progress</button>
+      </section>
+      <section class="panel wide">
+        <div class="spread">
+          <div><h2>Toast feedback</h2><p class="component-caption">A compact confirmation enters from the bottom.</p></div>
+          <button class="c-btn c-btn--primary" type="button" data-toast="Changes saved">Show toast</button>
+        </div>
+      </section>
+      <section class="panel wide">
+        <div class="panel-head"><div><h2>Skeleton loading</h2><p>Subtle shimmer communicates ongoing work without bouncing blocks around.</p></div></div>
+        <div class="skeleton-block">
+          <div class="skeleton-line long"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line short"></div>
+        </div>
+      </section>
+    </div>
+    <p class="footer-note">WBE responds to activation and state changes. Hover alone does not alter a component. Motion is reduced or removed when the system requests reduced motion.</p>
+  </main>
+  <div class="toast" id="demo-toast" role="status" aria-live="polite">Changes saved</div>
+</body>
+</html>
