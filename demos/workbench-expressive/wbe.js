@@ -40,7 +40,7 @@
       return;
     }
 
-    const expressTarget = event.target.closest('[data-express]');
+    const expressTarget = event.target.closest('[data-express], .c-btn, .c-icon-btn');
     if(expressTarget && !expressTarget.disabled) express(expressTarget);
 
     const switchButton = event.target.closest('[data-switch]');
