@@ -60,9 +60,10 @@
       <section class="panel">
         <div class="panel-head"><div><h2>Loading states</h2><p>Small, purposeful animation for waiting states.</p></div></div>
         <div class="row">
-          <span class="c-loading-ring" role="progressbar" aria-label="Loading"></span>
-          <div class="stack-sm"><strong>Preparing workspace</strong><span class="component-caption">This is a live loading indicator.</span></div>
+          <span class="c-loading-ring" id="motion-spinner" role="progressbar" aria-label="Loading"></span>
+          <div class="stack-sm"><strong>Preparing workspace</strong><span class="component-caption">Pause and resume the preview.</span></div>
         </div>
+        <div class="wbe-action-row wbe-action-row-spaced"><button class="c-btn" type="button" data-loading-toggle aria-pressed="false">Pause preview</button></div>
         <div class="rule"></div>
         <div class="wbe-motion-list" aria-label="Content loading preview">
           <div class="wbe-motion-row"><div class="c-skeleton long"></div><div class="c-skeleton short"></div></div>
