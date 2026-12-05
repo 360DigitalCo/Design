@@ -195,6 +195,16 @@
     });
   });
 
+  document.querySelectorAll("[data-loading-toggle]").forEach(button => {
+    button.addEventListener("click",() => {
+      const spinner = document.querySelector("#motion-spinner");
+      if(!spinner) return;
+      const paused = spinner.classList.toggle("is-paused");
+      button.setAttribute("aria-pressed",String(paused));
+      button.textContent = paused ? "Resume preview" : "Pause preview";
+    });
+  });
+
   document.querySelectorAll("[data-progress-play]").forEach(button => {
     button.addEventListener("click",() => {
       const progress = document.querySelector("#motion-progress");
