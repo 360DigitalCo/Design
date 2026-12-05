@@ -343,6 +343,12 @@ dialog::backdrop{animation:wbe-backdrop-in 220ms ease-out both}
 .wbe-action-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .wbe-action-row-spaced{margin-top:14px}
 .c-progress--demo{--progress:45%}
-.c-progress--demo{--progress:45%}
 .wbe-progress-note{margin-top:14px}
 @media(max-width:560px){.wbe-timing{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.c-loading-ring.is-paused{animation-play-state:paused}
+.range-wrap input[type=range]{appearance:none;height:4px;border-radius:999px;background:color-mix(in srgb,var(--a) 22%,var(--br));outline:none}
+.range-wrap input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border:2px solid var(--surface);border-radius:50%;background:var(--a);box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform 260ms var(--expressive-ease),width 260ms,height 260ms}
+.range-wrap input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid var(--surface);border-radius:50%;background:var(--a);box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform 260ms var(--expressive-ease)}
+.range-wrap.is-expressing input[type=range]::-webkit-slider-thumb{transform:scale(1.35)}
+.range-wrap.is-expressing input[type=range]::-moz-range-thumb{transform:scale(1.35)}
