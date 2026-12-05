@@ -101,6 +101,8 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .c-check input,.c-radio input{appearance:none;width:18px;height:18px;flex:none;margin:0;border:2px solid color-mix(in srgb,var(--mut) 65%,transparent);background:var(--surface);display:grid;place-items:center;transition:border-radius var(--expressive-time) var(--expressive-ease),background .18s,border-color .18s,transform .2s var(--expressive-ease),box-shadow .18s}
 .c-check input{border-radius:5px}
 .c-radio input{border-radius:50%}
+.c-check input:indeterminate{background:var(--a);border-color:var(--a)}
+.c-check input:indeterminate:after{width:8px;height:2px;border:0;background:var(--on-accent);transform:none}
 .c-check input:checked,.c-radio input:checked{background:var(--a);border-color:var(--a)}
 .c-check input:after{content:"";width:8px;height:4px;border-left:2px solid var(--on-accent);border-bottom:2px solid var(--on-accent);transform:rotate(-45deg) scaleX(0);transform-origin:left center;transition:transform .2s}
 .c-check input:checked:after{transform:rotate(-45deg) scaleX(1)}
@@ -141,7 +143,12 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .c-list__row.is-expressing{border-radius:999px;transform:scale(.99);background:color-mix(in srgb,var(--a) 11%,var(--surface))}
 .row-title{font-weight:600}.row-meta{font-size:12px;color:var(--mut)}
 .c-card{background:var(--surface);border:1px solid var(--br);border-radius:12px;padding:18px;box-shadow:var(--shadow-1);transition:border-radius 460ms var(--expressive-ease),transform 300ms var(--expressive-ease),box-shadow 260ms}
-.c-card-action{width:100%;text-align:left;color:inherit;cursor:pointer}
+.c-card-action{display:block;width:100%;text-align:left;color:inherit;cursor:pointer}
+.demo-link{text-decoration:none}
+.separated-panel{margin-top:16px}
+.row-icon{margin:0;width:32px;height:32px;flex:none}
+.row-tail{margin-left:auto}
+.dialog-copy{margin-top:8px}
 .c-card-action:hover{box-shadow:var(--shadow-2);transform:translateY(-1px)}
 .c-card-action.is-expressing{border-radius:18px;transform:translateY(-2px) scale(1.01);box-shadow:var(--shadow-2)}
 .c-card-icon{width:36px;height:36px;border:1px solid var(--br);border-radius:8px;display:grid;place-items:center;margin-bottom:12px;color:var(--a);background:var(--surface-2)}
