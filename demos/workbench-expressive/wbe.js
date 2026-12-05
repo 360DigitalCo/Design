@@ -13,29 +13,98 @@
     });
   }
 
+  const expressiveSelector = [
+    ".c-btn",".c-icon-btn",".theme-button",".c-switch",".c-check",".c-radio",".c-tab",
+    ".c-chip",".c-navitem",".c-list__row",".c-card-action",".field",".range-wrap",
+    ".accordion","summary","[data-express]"
+  ].join(",");
   const timers = new WeakMap();
-  function express(element,duration=680){
+  const lastPress = new WeakMap();
+
+  function express(element,duration=760){
     if(!element) return;
+    element.classList.remove("is-expressing");
+    void element.offsetWidth;
     element.classList.add("is-expressing");
     clearTimeout(timers.get(element));
     timers.set(element,setTimeout(() => element.classList.remove("is-expressing"),duration));
   }
 
+  function targetFor(node){
+    return node instanceof Element ? node.closest(expressiveSelector) : null;
+  }
+
+  document.addEventListener("pointerover",event => {
+    const target = targetFor(event.target);
+    if(!target || (event.relatedTarget && target.contains(event.relatedTarget))) return;
+    target.classList.add("is-hovering");
+  });
+
+  document.addEventListener("pointerout",event => {
+    const target = targetFor(event.target);
+    if(!target || (event.relatedTarget && target.contains(event.relatedTarget))) return;
+    target.classList.remove("is-hovering");
+  });
+
+  document.addEventListener("pointerdown",event => {
+    const target = targetFor(event.target);
+    if(!target) return;
+    const rect = target.getBoundingClientRect();
+    target.style.setProperty("--press-x",(event.clientX - rect.left) + "px");
+    target.style.setProperty("--press-y",(event.clientY - rect.top) + "px");
+    target.classList.add("is-pressed");
+    lastPress.set(target,Date.now());
+    express(target,760);
+  });
+
+  ["pointerup","pointercancel"].forEach(type => {
+    document.addEventListener(type,() => {
+      document.querySelectorAll(".is-pressed").forEach(element => {
+        element.classList.remove("is-pressed");
+      });
+    });
+  });
+
   document.addEventListener("click",event => {
-    const target = event.target.closest("[data-express]");
-    if(target) express(target);
+    const target = targetFor(event.target);
+    if(!target) return;
+    if(Date.now() - (lastPress.get(target) || 0) < 450) return;
+    express(target,760);
+  });
+
+  document.addEventListener("focusin",event => {
+    const target = event.target.closest(".field input,.field select,.field textarea");
+    if(!target) return;
+    const field = target.closest(".field");
+    field.classList.add("has-focus");
+    express(field,600);
+  });
+
+  document.addEventListener("focusout",event => {
+    const field = event.target.closest(".field");
+    if(field && !field.contains(event.relatedTarget)) field.classList.remove("has-focus");
   });
 
   document.addEventListener("input",event => {
-    const target = event.target.closest("[data-express]");
-    if(target) express(target,420);
+    const target = event.target;
+    if(target.matches(".field input,.field textarea,.field select")){
+      express(target.closest(".field"),520);
+    }else if(target.matches('input[type="range"]')){
+      express(target.closest(".range-wrap") || target,440);
+    }
+  });
+
+  document.addEventListener("change",event => {
+    const input = event.target;
+    if(input.matches('input[type="checkbox"],input[type="radio"]')){
+      express(input.closest(".c-check,.c-radio") || input,520);
+    }
   });
 
   document.querySelectorAll("[data-switch]").forEach(control => {
     control.addEventListener("click",() => {
-      const next = control.getAttribute("aria-checked") !== "true";
-      control.setAttribute("aria-checked",String(next));
-      express(control,520);
+      control.setAttribute("aria-checked",String(control.getAttribute("aria-checked") !== "true"));
+      express(control,620);
     });
   });
 
@@ -55,8 +124,6 @@
     });
   });
 
-  document.querySelectorAll('input[data-indeterminate="true"]').forEach(input => { input.indeterminate = true; });
-
   document.querySelectorAll("[data-nav-group]").forEach(group => {
     group.querySelectorAll("a.c-navitem").forEach(link => {
       link.addEventListener("click",event => {
@@ -66,6 +133,8 @@
       });
     });
   });
+
+  document.querySelectorAll('input[data-indeterminate="true"]').forEach(input => { input.indeterminate = true; });
 
   document.querySelectorAll("[data-select-row]").forEach(row => {
     row.addEventListener("click",() => row.setAttribute("aria-selected",String(row.getAttribute("aria-selected") !== "true")));
@@ -94,7 +163,7 @@
       if(!toast) return;
       toast.classList.add("show");
       clearTimeout(window.__wbeToastTimer);
-      window.__wbeToastTimer = setTimeout(() => toast.classList.remove("show"),2200);
+      window.__wbeToastTimer = setTimeout(() => toast.classList.remove("show"),2400);
     });
   });
 
@@ -103,6 +172,36 @@
       event.preventDefault();
       const status = form.querySelector("[role=status]");
       if(status) status.textContent = "Demo submitted. No data was sent.";
+    });
+  });
+
+  document.querySelectorAll("[data-motion-play]").forEach(button => {
+    button.addEventListener("click",() => {
+      const ball = document.querySelector("#motion-ball");
+      if(!ball) return;
+      ball.classList.remove("is-returning","is-active");
+      void ball.offsetWidth;
+      ball.classList.add("is-active");
+      setTimeout(() => {
+        ball.classList.remove("is-active");
+        ball.classList.add("is-returning");
+      },720);
+      setTimeout(() => ball.classList.remove("is-returning"),1200);
+    });
+  });
+
+  document.querySelectorAll("[data-progress-play]").forEach(button => {
+    button.addEventListener("click",() => {
+      const progress = document.querySelector("#motion-progress");
+      if(!progress) return;
+      progress.classList.add("is-running");
+      button.disabled = true;
+      setTimeout(() => {
+        progress.classList.remove("is-running");
+        progress.style.setProperty("--progress","100%");
+        button.disabled = false;
+        setTimeout(() => progress.style.setProperty("--progress","45%"),900);
+      },2100);
     });
   });
 })();
