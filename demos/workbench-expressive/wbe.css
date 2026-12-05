@@ -314,3 +314,28 @@ dialog::backdrop{animation:wbe-backdrop-in 220ms ease-out both}
   .c-loading-ring,.c-skeleton,.c-progress.is-running>span{animation:none!important}
   .motion-ball,.is-expressing,.is-pressed{animation:none!important;transform:none!important}
 }
+
+
+/* Hover is its own response; it should feel alive without requiring a click. */
+.c-btn.is-hovering{border-radius:12px;transform:translateY(-1px);box-shadow:var(--shadow-2)}
+.c-btn--bar.is-hovering{border-radius:999px;transform:translateY(-2px) scale(1.025)}
+.c-icon-btn.is-hovering,.theme-button.is-hovering{border-radius:50%;transform:rotate(-8deg) scale(1.06);background:color-mix(in srgb,var(--a) 8%,var(--surface))}
+.c-chip.is-hovering{border-radius:999px;transform:translateY(-2px);border-color:color-mix(in srgb,var(--a) 40%,var(--br))}
+.c-tab.is-hovering{border-radius:999px;transform:translateY(-1px);color:var(--a)}
+.c-navitem.is-hovering{border-radius:999px;transform:translateX(3px);background:color-mix(in srgb,var(--a) 7%,var(--surface))}
+.c-list__row.is-hovering{background:color-mix(in srgb,var(--a) 5%,var(--surface));border-radius:12px}
+.c-card-action.is-hovering{border-radius:18px;transform:translateY(-3px);box-shadow:var(--shadow-2)}
+.c-check:hover input,.c-radio:hover input{box-shadow:0 0 0 5px color-mix(in srgb,var(--a) 10%,transparent)}
+.field input:hover:not(:focus),.field select:hover:not(:focus),.field textarea:hover:not(:focus){border-color:color-mix(in srgb,var(--a) 42%,var(--br))}
+.c-switch:hover .switch-knob{box-shadow:0 0 0 5px color-mix(in srgb,var(--a) 10%,transparent),0 1px 4px rgba(0,0,0,.25)}
+.wbe-motion-list{display:grid;gap:10px}
+.wbe-motion-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px}
+.wbe-motion-row .c-skeleton{max-width:100%}
+.wbe-motion-row .c-skeleton.short{width:44%}
+.wbe-motion-row .c-skeleton.long{width:82%}
+.wbe-timing{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.wbe-timing>div{padding:11px;border:1px solid var(--br);border-radius:8px;background:var(--surface-2)}
+.wbe-timing strong{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.wbe-timing span{font-size:11px;color:var(--mut)}
+.wbe-action-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:560px){.wbe-timing{grid-template-columns:repeat(2,minmax(0,1fr))}}
