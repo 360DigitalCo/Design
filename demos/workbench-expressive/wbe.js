@@ -16,7 +16,7 @@
   const expressiveSelector = [
     ".c-btn",".c-icon-btn",".theme-button",".c-switch",".c-check",".c-radio",".c-tab",
     ".c-chip",".c-navitem",".c-list__row",".c-card-action",".field",".range-wrap",
-    ".accordion","summary","[data-express]"
+    ".accordion",".accordion summary","[data-express]"
   ].join(",");
   const timers = new WeakMap();
   const lastPress = new WeakMap();
@@ -31,7 +31,9 @@
   }
 
   function targetFor(node){
-    return node instanceof Element ? node.closest(expressiveSelector) : null;
+    if(!(node instanceof Element)) return null;
+    if(node.closest("[data-signature-fixed],dialog,.c-dropdown,.c-menu,.toast")) return null;
+    return node.closest(expressiveSelector);
   }
 
   document.addEventListener("pointerover",event => {
@@ -52,7 +54,9 @@
     const rect = target.getBoundingClientRect();
     target.style.setProperty("--press-x",(event.clientX - rect.left) + "px");
     target.style.setProperty("--press-y",(event.clientY - rect.top) + "px");
-    target.classList.add("is-pressed");
+    target.classList.add("is-pressed","is-rippling");
+    clearTimeout(target._wbePressTimer);
+    target._wbePressTimer = setTimeout(() => target.classList.remove("is-rippling"),560);
     lastPress.set(target,Date.now());
     express(target,760);
   });
@@ -60,7 +64,8 @@
   ["pointerup","pointercancel"].forEach(type => {
     document.addEventListener(type,() => {
       document.querySelectorAll(".is-pressed").forEach(element => {
-        element.classList.remove("is-pressed");
+        clearTimeout(element._wbeReleaseTimer);
+        element._wbeReleaseTimer = setTimeout(() => element.classList.remove("is-pressed"),90);
       });
     });
   });
