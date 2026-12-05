@@ -15,7 +15,7 @@
 
   const expressiveSelector = [
     ".c-btn",".c-icon-btn",".theme-button",".c-switch",".c-check",".c-radio",".c-tab",
-    ".c-chip",".c-navitem",".c-list__row",".c-card-action",".field",".range-wrap",
+    ".c-chip",".c-navitem",".top-nav a",".c-list__row",".c-card-action",".field",".range-wrap",
     ".accordion",".accordion summary","[data-express]"
   ].join(",");
   const timers = new WeakMap();
