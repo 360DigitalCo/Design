@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Buttons | Workbench Expressive</title>
+  <link rel="stylesheet" href="wbe.css">
+  <script defer src="wbe.js"></script>
+</head>
+<body data-style="workbench">
+  <header class="demo-top">
+    <div class="demo-top-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">360</span><span>Workbench Expressive</span></a>
+      <nav class="top-nav" aria-label="Demo pages"><a href="index.html">Overview</a><a href="buttons.html" aria-current="page">Buttons</a><a href="controls.html">Controls</a><a href="fields.html">Fields</a><a href="navigation.html">Navigation</a><a href="surfaces.html">Surfaces</a></nav>
+      <div class="top-actions">
+        <button class="theme-button" type="button" data-theme-toggle data-express aria-label="Switch theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="page-intro">
+      <p class="eyebrow">360 design study / WBE</p>
+      <h1>Buttons</h1>
+      <p class="lead">Every button family starts with its normal Workbench treatment. Pressing or activating it rounds the control into a Signature-like pill, then returns it to its working shape.</p>
+    </section>
+    <div class="demo-grid">
+      <section class="panel">
+        <div class="panel-head"><div><h2>Action buttons</h2><p>Primary and secondary actions.</p></div><span class="code-tag">6px → 999px</span></div>
+        <div class="panel-body"><button class="c-btn" data-express type="button">Outline action</button><button class="c-btn c-btn--primary" data-express type="button">Save changes</button></div>
+        <p class="note">The existing fill behavior remains. WBE adds a short shape response to the press.</p>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Other button roles</h2><p>Same interaction, correct meaning.</p></div></div>
+        <div class="stack-sm">
+          <div class="row"><button class="c-btn c-btn--danger" data-express type="button">Delete item</button><span class="component-caption">Destructive</span></div>
+          <div class="row"><button class="c-btn c-btn--text" data-express type="button">View details</button><span class="component-caption">Text action</span></div>
+          <div class="row"><button class="c-btn c-btn--account" data-express type="button">Sign in</button><span class="component-caption">Account action</span></div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Icon-only action</h2><p>Square target becomes round for the interaction.</p></div></div>
+        <div class="row">
+          <button class="c-icon-btn" data-express type="button" aria-label="Add bookmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h12v16l-6-4-6 4z"/></svg></button>
+          <button class="c-icon-btn" data-express type="button" aria-label="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
+          <button class="c-icon-btn" data-express type="button" aria-label="More options"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Bar action</h2><p>Already a Signature pill at rest.</p></div></div>
+        <div class="panel-body"><button class="c-btn c-btn--primary c-btn--bar" data-express type="button">Create new <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <p class="note">An already-pill control gets a small lift and scale response rather than a shape change.</p>
+      </section>
+    </div>
+    <p class="footer-note">Workbench structure stays in place. Expressive motion changes geometry, not component meaning. Try the controls with a mouse, keyboard, and touch. Reduced motion is respected.</p>
+  </main>
+  <div class="toast" id="demo-toast" role="status" aria-live="polite">Saved for this demo</div>
+</body>
+</html>
