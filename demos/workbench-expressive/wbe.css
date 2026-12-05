@@ -292,7 +292,7 @@ dialog::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(4px)}
   border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--a) 23%,transparent),transparent 68%);
   opacity:0;pointer-events:none
 }
-.c-btn.is-pressed:after,.c-icon-btn.is-pressed:after,.c-chip.is-pressed:after,.c-tab.is-pressed:after{animation:wbe-ripple 520ms ease-out}
+.c-btn.is-rippling:after,.c-icon-btn.is-rippling:after,.c-chip.is-rippling:after,.c-tab.is-rippling:after{animation:wbe-ripple 520ms ease-out}
 .c-dropdown[open] .c-menu{transform-origin:top right;animation:wbe-menu-in 260ms cubic-bezier(.16,1,.3,1) both}
 .c-dropdown>summary svg{transition:transform 220ms var(--expressive-ease)}
 .c-dropdown[open]>summary svg{transform:rotate(180deg)}
@@ -338,4 +338,6 @@ dialog::backdrop{animation:wbe-backdrop-in 220ms ease-out both}
 .wbe-timing strong{display:block;font-size:18px;font-variant-numeric:tabular-nums}
 .wbe-timing span{font-size:11px;color:var(--mut)}
 .wbe-action-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wbe-action-row-spaced{margin-top:14px}
+.wbe-progress-note{margin-top:14px}
 @media(max-width:560px){.wbe-timing{grid-template-columns:repeat(2,minmax(0,1fr))}}
