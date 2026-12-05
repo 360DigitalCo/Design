@@ -73,7 +73,7 @@
   document.addEventListener("pointerdown",event => {
     const target = targetFor(event.target);
     if(!target) return;
-    express(target);
+    express(target,target.matches(".c-btn") ? 380 : 280);
     if(pressTarget(target)) target.classList.add("is-pressed");
   });
 
@@ -183,7 +183,7 @@
 
     if(event.detail === 0){
       const target = targetFor(event.target);
-      if(target) express(target);
+      if(target) express(target,target.matches(".c-btn") ? 380 : 280);
     }
   });
 
