@@ -146,6 +146,7 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .c-card-action{display:block;width:100%;text-align:left;color:inherit;cursor:pointer}
 .demo-link{text-decoration:none}
 .separated-panel{margin-top:16px}
+.panel-body-spaced{margin-top:12px}
 .row-icon{margin:0;width:32px;height:32px;flex:none}
 .row-tail{margin-left:auto}
 .dialog-copy{margin-top:8px}
