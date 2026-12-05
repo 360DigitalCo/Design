@@ -102,13 +102,14 @@ p{margin:0;color:var(--mut)}
   border-radius:var(--workbench-radius);
   background:transparent;color:var(--txt);font-weight:600;text-decoration:none;
   white-space:nowrap;cursor:pointer;align-self:center;
-  transition:border-radius var(--expressive-time) var(--expressive-ease),background .16s ease-out,color .16s ease-out,border-color .16s ease-out,box-shadow .16s ease-out;
+  transition:border-radius 320ms cubic-bezier(.2,.7,.2,1),transform 150ms cubic-bezier(.2,.7,.2,1),background .2s ease-out,color .2s ease-out,border-color .2s ease-out,box-shadow .2s ease-out;
+  will-change:border-radius,transform;
 }
 .c-btn:before{
   content:"";position:absolute;inset:0;z-index:-1;
   background:linear-gradient(120deg,var(--a),var(--a2));
   transform:translateY(102%);
-  transition:transform 180ms ease-out;
+  transition:transform 240ms cubic-bezier(.2,.7,.2,1);
 }
 .c-btn.is-expressing:before{transform:translateY(0)}
 .c-btn.is-expressing{border-radius:999px;border-color:transparent;color:#fff}
@@ -132,10 +133,11 @@ p{margin:0;color:var(--mut)}
 .c-icon-btn{
   width:36px;height:36px;flex:none;display:inline-grid;place-items:center;
   border:1px solid var(--br);border-radius:6px;background:var(--surface);cursor:pointer;
-  transition:border-radius var(--expressive-time) var(--expressive-ease),background .16s ease-out,color .16s ease-out;
+  transition:border-radius 280ms cubic-bezier(.2,.7,.2,1),transform 140ms cubic-bezier(.2,.7,.2,1),background .18s ease-out,color .18s ease-out;
+  will-change:border-radius,transform;
 }
 .c-icon-btn.is-expressing{border-radius:50%;background:color-mix(in srgb,var(--a) 10%,var(--surface));border-color:color-mix(in srgb,var(--a) 35%,var(--br));color:var(--a)}
-.is-pressed{transform:scale(.985)}
+.c-btn.is-pressed,.c-icon-btn.is-pressed,.theme-button.is-pressed{transform:scale(.985)}
 
 .c-switch{width:42px;height:26px;flex:none;position:relative;border:0;padding:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .switch-track{
