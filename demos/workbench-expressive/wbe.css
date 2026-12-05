@@ -277,7 +277,10 @@ dialog::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(4px)}
 .c-check.is-expressing input,.c-radio.is-expressing input{animation:wbe-control-bloom 440ms cubic-bezier(.2,.8,.2,1)}
 .c-check input:checked:after{animation:wbe-check-draw 220ms var(--expressive-ease) both}
 .c-tab.is-expressing,.c-chip.is-expressing{animation:wbe-control-bloom 520ms cubic-bezier(.2,.8,.2,1) both}
-.c-navitem.is-expressing{animation:wbe-row-bloom 680ms cubic-bezier(.2,.8,.2,1) both}
+.c-navitem.is-expressing,.top-nav a.is-expressing{animation:wbe-row-bloom 680ms cubic-bezier(.2,.8,.2,1) both}
+.top-nav a.is-hovering{border-radius:999px;transform:translateY(-1px);background:color-mix(in srgb,var(--a) 10%,var(--surface))}
+.accordion summary.is-expressing{animation:wbe-row-bloom 680ms cubic-bezier(.2,.8,.2,1) both}
+.c-chip,.c-tab,.c-icon-btn{position:relative;isolation:isolate;overflow:hidden}
 .c-list__row.is-expressing{animation:wbe-row-bloom 680ms cubic-bezier(.2,.8,.2,1) both}
 .c-card-action.is-expressing{animation:wbe-card-bloom 720ms cubic-bezier(.2,.8,.2,1) both}
 .field.is-expressing input:not([type=checkbox]):not([type=radio]):not([type=range]),
@@ -339,5 +342,6 @@ dialog::backdrop{animation:wbe-backdrop-in 220ms ease-out both}
 .wbe-timing span{font-size:11px;color:var(--mut)}
 .wbe-action-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .wbe-action-row-spaced{margin-top:14px}
+.c-progress--demo{--progress:45%}
 .wbe-progress-note{margin-top:14px}
 @media(max-width:560px){.wbe-timing{grid-template-columns:repeat(2,minmax(0,1fr))}}
