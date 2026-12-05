@@ -343,5 +343,6 @@ dialog::backdrop{animation:wbe-backdrop-in 220ms ease-out both}
 .wbe-action-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .wbe-action-row-spaced{margin-top:14px}
 .c-progress--demo{--progress:45%}
+.c-progress--demo{--progress:45%}
 .wbe-progress-note{margin-top:14px}
 @media(max-width:560px){.wbe-timing{grid-template-columns:repeat(2,minmax(0,1fr))}}
