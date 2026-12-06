@@ -106,8 +106,8 @@ p{margin:0;color:var(--mut)}
 .c-btn.is-expressing{
   border-radius:999px;
   border-color:color-mix(in srgb,var(--a) 42%,var(--br));
-  background:linear-gradient(120deg,var(--a),var(--a2));
-  color:#fff;
+  background:color-mix(in srgb,var(--a) 9%,var(--surface));
+  color:var(--a);
 }
 .c-btn:focus-visible,.theme-button:focus-visible,.c-switch:focus-visible,.c-icon-btn:focus-visible,
 .c-chip:focus-visible,.c-tab:focus-visible,.c-navitem:focus-visible,.c-list__row:focus-visible,
@@ -115,11 +115,11 @@ p{margin:0;color:var(--mut)}
 .c-btn--primary{background:linear-gradient(120deg,var(--a),var(--a2));border-color:transparent;color:#fff}
 .c-btn--primary.is-expressing{color:#fff}
 .c-btn--danger{border-color:color-mix(in srgb,var(--danger) 65%,transparent);color:var(--danger)}
-.c-btn--danger.is-expressing{border-color:var(--danger);background:var(--danger);color:#fff}
+.c-btn--danger.is-expressing{border-color:color-mix(in srgb,var(--danger) 35%,var(--br));background:color-mix(in srgb,var(--danger) 9%,var(--surface));color:var(--danger)}
 .c-btn--text{border-color:transparent;padding-inline:10px}
 .c-btn--text.is-expressing{background:color-mix(in srgb,var(--a) 12%,var(--surface));color:var(--a)}
 .c-btn--account{border-color:var(--br);background:color-mix(in srgb,var(--a) 9%,var(--surface))}
-.c-btn--account.is-expressing{border-color:transparent;background:linear-gradient(120deg,var(--a),var(--a2));color:#fff}
+.c-btn--account.is-expressing{border-color:color-mix(in srgb,var(--a) 35%,var(--br));background:color-mix(in srgb,var(--a) 15%,var(--surface));color:var(--a)}
 .c-btn--bar{border-radius:999px}
 .c-btn--bar.is-expressing{border-radius:999px}
 .c-btn:disabled{opacity:.5;cursor:not-allowed}
