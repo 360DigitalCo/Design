@@ -416,7 +416,7 @@ Everything stops moving under `prefers-reduced-motion: reduce` and under any mot
 
 ### Workbench Expressive
 
-In the WBE demo, button motion is activation-only. Hover does not morph a button or add a separate animation. A Workbench button may briefly soften from a 6px corner to 10px and show a restrained accent tint, then return. Icon and theme buttons use the same small corner change. Keep the response short and direct: no full-pill morph, lift, bounce, rotation or overshoot. Keyboard activation gets the same response, and reduced motion disables it.
+In the WBE demo, button motion is press-led. Hover alone never morphs a button. While the pointer is held down, a Workbench button moves from its 6px corners into a Signature pill and its outline fill slides up into place. The expressed state remains until pointer release, then transitions smoothly back to Workbench. Set the morph and fill durations from the button width: wider buttons need more time than compact controls, with a sensible upper limit. Do not use a fixed short timeout that ends the expression while the pointer is still down. Keyboard activation gets the full response, and reduced motion disables it. Avoid adding bounce, rotation or overshoot.
 
 ## Loading
 
