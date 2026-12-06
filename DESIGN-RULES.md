@@ -414,6 +414,10 @@ A slide of a few pixels is fine.
 
 Everything stops moving under `prefers-reduced-motion: reduce` and under any motion-off setting in the product.
 
+### Workbench Expressive
+
+In the WBE demo, button motion is activation-only. Hover does not morph a button or add a separate animation. A Workbench button may briefly soften from a 6px corner to 10px and show a restrained accent tint, then return. Icon and theme buttons use the same small corner change. Keep the response short and direct: no full-pill morph, lift, bounce, rotation or overshoot. Keyboard activation gets the same response, and reduced motion disables it.
+
 ## Loading
 
 Never leave a blank page. When a page is loading, draw a 3px bar along the top edge of the page in the accent
