@@ -5,6 +5,7 @@
   const timers = new WeakMap();
   const lastExpress = new WeakMap();
   const releaseTimers = new WeakMap();
+  const heldExpressive = new Set();
 
   const expressiveSelector = [
     ".c-btn",".c-icon-btn",".theme-button",".c-switch",".c-check",".c-radio",".c-tab",
@@ -24,12 +25,27 @@
 
   updateThemeLabel();
 
+  function setButtonTiming(element){
+    if(!element || !element.matches(".c-btn")) return 320;
+
+    const width = element.getBoundingClientRect().width;
+    const extra = Math.max(0,width - 180);
+    const morphTime = Math.min(560,Math.round(320 + extra * .22));
+    const fillTime = Math.min(460,Math.round(240 + extra * .16));
+
+    element.style.setProperty("--wbe-morph-time",morphTime + "ms");
+    element.style.setProperty("--wbe-fill-time",fillTime + "ms");
+    return morphTime;
+  }
+
   function express(element,duration=280){
     if(!element || reduceMotion) return;
     const now = Date.now();
     if(now - (lastExpress.get(element) || 0) < 100) return;
 
     lastExpress.set(element,now);
+    if(element.matches(".c-btn")) duration = Math.max(duration,setButtonTiming(element));
+
     element.classList.remove("is-expressing");
     void element.offsetWidth;
     element.classList.add("is-expressing");
@@ -39,6 +55,16 @@
       element.classList.remove("is-expressing");
       timers.delete(element);
     },duration));
+  }
+
+  function holdExpression(element){
+    if(!element || reduceMotion) return;
+    if(element.matches(".c-btn")) setButtonTiming(element);
+
+    clearTimeout(timers.get(element));
+    timers.delete(element);
+    element.classList.add("is-expressing");
+    heldExpressive.add(element);
   }
 
   function targetFor(node){
@@ -52,6 +78,9 @@
   }
 
   function releasePressed(){
+    heldExpressive.forEach(element => element.classList.remove("is-expressing"));
+    heldExpressive.clear();
+
     document.querySelectorAll(".is-pressed").forEach(element => {
       clearTimeout(releaseTimers.get(element));
       releaseTimers.set(element,setTimeout(() => {
@@ -73,7 +102,13 @@
   document.addEventListener("pointerdown",event => {
     const target = targetFor(event.target);
     if(!target) return;
-    express(target,target.matches(".c-btn,.c-icon-btn,.theme-button") ? 180 : 280);
+
+    if(target.matches(".c-btn,.c-icon-btn,.theme-button")){
+      holdExpression(target);
+    }else{
+      express(target,280);
+    }
+
     if(pressTarget(target)) target.classList.add("is-pressed");
   });
 
@@ -183,7 +218,7 @@
 
     if(event.detail === 0){
       const target = targetFor(event.target);
-      if(target) express(target,target.matches(".c-btn,.c-icon-btn,.theme-button") ? 180 : 280);
+      if(target) express(target,target.matches(".c-btn,.c-icon-btn,.theme-button") ? 380 : 280);
     }
   });
 
