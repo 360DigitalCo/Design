@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <title>Signature | 360 Design</title>
   <style>
-    @font-face{font-family:DidactGothic;src:local("Didact Gothic");font-display:swap}
+    @font-face{font-family:DidactGothic;src:url("../../assets/DidactGothic-Regular.ttf") format("truetype");font-display:swap}
     :root{
       color-scheme:light;
       --bg:#f3f4f7;--surface:#fff;--surface-2:#f8f9fb;
@@ -60,7 +60,7 @@
     .btn--pill{border-radius:var(--pill-radius)}
     .btn--secondary:hover{border-color:var(--a);color:var(--a)}
     :focus-visible{outline:2px solid var(--a);outline-offset:3px}
-    .search-preview{padding:20px;border:1px solid var(--br);border-radius:16px;background:var(--surface);box-shadow:var(--card-shadow)}
+    .search-preview{padding:20px;border:1px solid var(--br);border-radius:var(--card-radius);background:var(--surface);box-shadow:var(--card-shadow)}
     .preview-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
     .preview-title{font-size:13px;font-weight:700}
     .status{padding:4px 9px;border-radius:var(--pill-radius);background:color-mix(in srgb,var(--good) 12%,var(--surface));color:var(--good);font-size:11px;font-weight:600}
@@ -81,7 +81,7 @@
     .app-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
     .app-card{min-height:168px;padding:20px;display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--br);border-radius:var(--card-radius);background:var(--surface);box-shadow:var(--card-shadow);transition:border-color var(--motion-fast) var(--ease),background var(--motion-fast) var(--ease)}
     .app-card:hover{border-color:color-mix(in srgb,var(--a) 45%,var(--br));background:color-mix(in srgb,var(--a) 2%,var(--surface))}
-    .app-icon{width:38px;height:38px;margin-bottom:15px;display:grid;place-items:center;border:1px solid var(--br);border-radius:11px;color:var(--a);background:var(--surface-2)}
+    .app-icon{width:38px;height:38px;margin-bottom:15px;display:grid;place-items:center;border:1px solid var(--br);border-radius:var(--button-radius);color:var(--a);background:var(--surface-2)}
     .app-icon svg{width:21px;height:21px}
     .app-card h3{margin:0 0 5px;font-size:16px}
     .app-card p{margin:0;color:var(--mut);font-size:12px;line-height:1.55}
