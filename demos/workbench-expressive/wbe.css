@@ -1,6 +1,6 @@
 @font-face{
   font-family:DidactGothic;
-  src:local("Didact Gothic");
+  src:url("../../assets/DidactGothic-Regular.ttf") format("truetype");
   font-display:swap;
 }
 :root{
