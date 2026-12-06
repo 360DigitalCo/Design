@@ -416,7 +416,7 @@ Everything stops moving under `prefers-reduced-motion: reduce` and under any mot
 
 ### Workbench Expressive
 
-In the WBE demo, button motion is press-led. Hover alone never morphs a button. While the pointer is held down, a Workbench button moves from its 6px corners into a Signature pill and its outline fill slides up into place. The expressed state remains until pointer release, then transitions smoothly back to Workbench. Set the morph and fill durations from the button width: wider buttons need more time than compact controls, with a sensible upper limit. Do not use a fixed short timeout that ends the expression while the pointer is still down. Keyboard activation gets the full response, and reduced motion disables it. Avoid adding bounce, rotation or overshoot.
+In the WBE demo, button motion is press-led. Hover alone never morphs a button. While the pointer is held down, a Workbench button moves from its 6px corners into a Signature pill. Match the top-left theme toggle: use the shared 240ms `--expressive-time` and `--expressive-ease` for the corner morph, plus a 160ms background fade. Keep the fill as a direct background transition rather than a separate travelling layer. The expressed state remains until pointer release, then transitions smoothly back to Workbench. Do not use width-dependent timing or a short timeout that ends the expression while the pointer is still down. Keyboard activation gets the same response, and reduced motion disables it. Avoid adding bounce, rotation or overshoot.
 
 ## Loading
 

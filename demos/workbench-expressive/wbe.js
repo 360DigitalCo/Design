@@ -25,26 +25,12 @@
 
   updateThemeLabel();
 
-  function setButtonTiming(element){
-    if(!element || !element.matches(".c-btn")) return 320;
-
-    const width = element.getBoundingClientRect().width;
-    const extra = Math.max(0,width - 180);
-    const morphTime = Math.min(560,Math.round(320 + extra * .22));
-    const fillTime = Math.min(460,Math.round(240 + extra * .16));
-
-    element.style.setProperty("--wbe-morph-time",morphTime + "ms");
-    element.style.setProperty("--wbe-fill-time",fillTime + "ms");
-    return morphTime;
-  }
-
   function express(element,duration=280){
     if(!element || reduceMotion) return;
     const now = Date.now();
     if(now - (lastExpress.get(element) || 0) < 100) return;
 
     lastExpress.set(element,now);
-    if(element.matches(".c-btn")) duration = Math.max(duration,setButtonTiming(element));
 
     element.classList.remove("is-expressing");
     void element.offsetWidth;
@@ -59,7 +45,6 @@
 
   function holdExpression(element){
     if(!element || reduceMotion) return;
-    if(element.matches(".c-btn")) setButtonTiming(element);
 
     clearTimeout(timers.get(element));
     timers.delete(element);
