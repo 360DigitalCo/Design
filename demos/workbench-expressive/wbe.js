@@ -103,13 +103,12 @@
     const target = targetFor(event.target);
     if(!target) return;
 
-    if(target.matches(".c-btn,.c-icon-btn,.theme-button")){
+    if(pressTarget(target)){
       holdExpression(target);
+      target.classList.add("is-pressed");
     }else{
       express(target,280);
     }
-
-    if(pressTarget(target)) target.classList.add("is-pressed");
   });
 
   document.addEventListener("pointerup",releasePressed);
