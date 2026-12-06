@@ -109,6 +109,7 @@ p{margin:0;color:var(--mut)}
   content:"";position:absolute;inset:0;z-index:-1;
   background:linear-gradient(120deg,var(--a),var(--a2));
   transform:translateY(102%);
+  will-change:transform;
   transition:transform var(--wbe-fill-time,240ms) cubic-bezier(.2,.7,.2,1);
 }
 .c-btn.is-expressing:before{transform:translateY(0)}
